@@ -175,18 +175,19 @@ h1,h2,h3{font-family:"Black Han Sans",Outfit,sans-serif;font-weight:400;line-hei
           <text x="284" y="268" font-family="Outfit,sans-serif" font-weight="900" font-size="54" fill="url(#litG)">OPEN</text>
           <text x="284" y="326" font-family="Outfit,sans-serif" font-weight="900" font-size="36" fill="url(#litR)">16:00 CLOSE</text>
         </svg>
-        <span class="badge build"><i></i>In development</span>
+        <span class="badge"><i></i>Live on the web · app in development</span>
       </div>
       <div class="body">
         <h3>US Market Bell</h3>
-        <p>An LED-style board that rings the US stock market open and close, wherever you are. It started as a web page and is now becoming an iPhone and Apple Watch app.</p>
+        <p>An LED-style board that rings the US stock market open and close, wherever you are. The web version is live now, and an iPhone and Apple Watch app is on the way.</p>
         <ul class="feats">
-          <li>Open and close bells on New York time</li>
+          <li>15-ring opening and closing bells on New York time</li>
+          <li>Early alerts at 60, 30, 15 and 5 minutes, NYSE holidays built in</li>
           <li>Dot-matrix LED look, built for a glance</li>
           <li>iPhone and Apple Watch versions in progress</li>
         </ul>
         <ul class="tags"><li>iOS</li><li>watchOS</li><li>Markets</li></ul>
-        <div class="cta"><span class="note">Coming to the App Store</span></div>
+        <div class="cta"><a class="btn" href="market-bell/index.html">Open US Market Bell ▸</a><span class="note">App Store version coming</span></div>
       </div>
     </article>
 
@@ -229,7 +230,7 @@ h1,h2,h3{font-family:"Black Han Sans",Outfit,sans-serif;font-weight:400;line-hei
 
 <script>
 {
-  const tick=[['SANTA','▲ LIVE','up'],['MKTBELL','● BUILDING','dot'],['SANTA INDEX','▲ S&P 500 BASELINE','up'],['GOLDEN BULL','▲ VERY RARE','up'],['TARIFF WAR','▼ AVOID','dot'],['NEXT','● SOON','dot']];
+  const tick=[['SANTA','▲ LIVE','up'],['MKTBELL','▲ LIVE','up'],['MKTBELL APP','● BUILDING','dot'],['SANTA INDEX','▲ S&P 500 BASELINE','up'],['GOLDEN BULL','▲ VERY RARE','up'],['TARIFF WAR','▼ AVOID','dot'],['NEXT','● SOON','dot']];
   const one=tick.map(([a,b,c])=>`<span><b>${a}</b><em class="${c}" style="font-style:normal">${b}</em></span>`).join('');
   document.getElementById('run').innerHTML=one+one;
 
