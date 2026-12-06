@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trading Joes</title>
+<meta name="description" content="Trading Joes makes small web games and market-flavoured tools. Play Santa Rally 3D.">
+<meta property="og:title" content="Trading Joes">
+<meta property="og:description" content="Small web games and market-flavoured tools.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f1522'/><path d='M22 70 L42 48 L56 58 L78 30' stroke='%233ee08f' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Outfit:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday maker, playful and exact
+   IDEA an exchange listing board: every project is a listed ticker with a status
+   PICTURE each project card carries its own drawn scene: a snowy night rally stage, an LED market board
+   COLOUR white ground, ink, market green for live things, Santa red as the one sharp accent; night navy in dark
+   TYPE Black Han Sans for the name and titles, Outfit for text
+   LAYOUT name and intro across the top over a running ticker, then two big project cards side by side, about, footer; one column on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1322);--ink:light-dark(#0f1522,#eef2fb);--mut:light-dark(#566074,#a3aec6);--line:light-dark(#e4e7ee,#222c42);--card:light-dark(#f4f6fa,#141c2e);--red:#e0313b;--green:light-dark(#08945f,#3ee08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-family:"Black Han Sans",Outfit,sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px}
+.brand svg{width:34px;height:34px;flex:none}
+.nav nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;font-weight:500;padding:10px 14px;border-radius:999px;color:var(--mut)}
+.nav nav a:hover{color:var(--ink);background:var(--card)}
+</style>
+<header class="wrap nav">
+  <a class="brand" href="#top" aria-label="Trading Joes, home">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0f1522"/><path d="M22 70 L42 48 L56 58 L78 30" stroke="#3ee08f" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Trading Joes
+  </a>
+  <nav aria-label="Sections"><a href="#work">Work</a><a href="#about">About</a></nav>
+</header>
+
+<style>
+.hero{padding-top:clamp(20px,4vw,48px);padding-bottom:clamp(20px,3vw,36px)}
+.hero h1{font-size:clamp(44px,7.4vw,88px)}
+.hero p{max-width:34em;margin:16px 0 0;color:var(--mut);font-size:clamp(17px,1.6vw,20px)}
+.tape{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap}
+.tape .run{display:inline-flex;gap:44px;padding:12px 0;animation:run 32s linear infinite;font:700 15px/1 Outfit,sans-serif;letter-spacing:.02em}
+.tape span b{font-weight:900;margin-right:8px}
+.tape .up{color:#3ee08f}.tape .dot{color:#ffd54a}
+@keyframes run{to{transform:translateX(-50%)}}
+</style>
+<section class="wrap hero" id="top">
+  <h1>Trading Joes</h1>
+  <p>Small web games and market-flavoured tools. Each one is listed here as it ships, with its status on the board.</p>
+</section>
+<div class="tape" aria-label="Project status ticker">
+  <div class="run" id="run"></div>
+</div>
+
+<style>
+.work{padding-top:clamp(32px,5vw,64px);padding-bottom:clamp(32px,5vw,64px)}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.head h2{font-size:clamp(32px,4vw,48px)}
+.head p{margin:0;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.pic{position:relative;aspect-ratio:16/10;background:#0d1530}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.badge{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font:700 13px/1 Outfit,sans-serif;background:rgba(10,16,36,.78);color:#fff}
+.badge i{width:8px;height:8px;border-radius:50%;background:#3ee08f;box-shadow:0 0 10px #3ee08f}
+.badge.build i{background:#ffd54a;box-shadow:0 0 10px #ffd54a}
+.body{display:flex;flex-direction:column;gap:12px;padding:22px 24px 24px;flex:1}
+.body h3{font-size:clamp(26px,2.6vw,34px)}
+.body p{margin:0;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0;padding:0;list-style:none}
+.tags li{font-size:13px;font-weight:500;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.feats{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+.feats li{display:flex;gap:10px}
+.feats li::before{content:"";flex:none;width:7px;height:7px;margin-top:9px;border-radius:2px;background:var(--red)}
+.cta{margin-top:auto;padding-top:8px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--red);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.note{font-size:14px;color:var(--mut)}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap work" id="work">
+  <div class="head"><h2>Work</h2><p>2 projects on the board</p></div>
+  <div class="grid">
+
+    <article class="card">
+      <div class="pic">
+        <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Rudolph-livery rally car racing toward a finish gate on a snowy night road">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1330"/><stop offset="1" stop-color="#2a3a6e"/></linearGradient>
+            <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe8f7"/><stop offset="1" stop-color="#f7faff"/></linearGradient>
+            <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9eabc4"/><stop offset="1" stop-color="#cdd6e6"/></linearGradient>
+            <g id="pine"><rect x="-3" y="-6" width="6" height="12" fill="#3b2818"/><path d="M0-62 L18-30 H9 L24-6 H-24 L-9-30 H-18Z" fill="#1d4a3a"/><path d="M0-62 L9-46 L3-44 L0-50 L-3-44 L-9-46Z" fill="#f2f6ff"/></g>
+          </defs>
+          <rect width="640" height="400" fill="url(#sky)"/>
+          <g id="stars" fill="#fff"></g>
+          <circle cx="520" cy="70" r="26" fill="#fff6dc"/>
+          <path d="M0 210 Q120 170 240 200 T470 190 T640 200 V400 H0Z" fill="#c9d6ee"/>
+          <path d="M0 232 Q160 205 320 228 T640 222 V400 H0Z" fill="url(#snow)"/>
+          <g id="trees"></g>
+          <path d="M290 222 H350 L600 400 H40Z" fill="url(#road)"/>
+          <path d="M318 222 H322 L340 400 H300Z" fill="#fff" opacity=".7"/>
+          <path d="M283 222 L290 222 L40 400 L8 400Z" fill="#d31e2c"/>
+          <path d="M350 222 L357 222 L632 400 L600 400Z" fill="#d31e2c"/>
+          <g transform="translate(320 224)">
+            <rect x="-52" y="-46" width="5" height="46" fill="#fff"/><rect x="47" y="-46" width="5" height="46" fill="#fff"/>
+            <rect x="-56" y="-58" width="112" height="16" fill="#c8102e"/>
+            <text x="0" y="-46" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="900" font-size="10" fill="#fff">12/24 FINISH</text>
+          </g>
+          <g transform="translate(300 312)">
+            <ellipse cx="0" cy="62" rx="96" ry="12" fill="#0b1330" opacity=".25"/>
+            <path d="M-60 -8 Q-58 -40 -34 -46 H34 Q58 -40 60 -8Z" fill="#8a5631"/>
+            <path d="M-40 -42 H40 L50 -12 H-50Z" fill="#9cc0ff" opacity=".55"/>
+            <path d="M-40 -42 H40 L42 -36 H-42Z" fill="#c8102e"/>
+            <rect x="-86" y="-14" width="172" height="58" rx="12" fill="#7b4a2a"/>
+            <rect x="-92" y="-4" width="26" height="40" rx="6" fill="#3a2414"/><rect x="66" y="-4" width="26" height="40" rx="6" fill="#3a2414"/>
+            <rect x="-90" y="-64" width="180" height="10" rx="3" fill="#8a5631"/>
+            <rect x="-90" y="-66" width="8" height="26" fill="#f0dfc4"/><rect x="82" y="-66" width="8" height="26" fill="#f0dfc4"/>
+            <rect x="-62" y="-6" width="34" height="12" rx="3" fill="#ff1a2e"/><rect x="28" y="-6" width="34" height="12" rx="3" fill="#ff1a2e"/>
+            <rect x="-40" y="14" width="80" height="22" rx="4" fill="#f0dfc4"/>
+            <text x="0" y="31" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="900" font-size="17" fill="#c8102e">25</text>
+            <circle cx="0" cy="-2" r="6" fill="#f0dfc4"/>
+            <rect x="-80" y="40" width="36" height="20" rx="4" fill="#16161a"/><rect x="44" y="40" width="36" height="20" rx="4" fill="#16161a"/>
+            <path d="M-30 -50 l-14 -22 m6 10 l-12 -4 M30 -50 l14 -22 m-6 10 l12 -4" stroke="#c89b63" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M44 44 q12 8 6 22 q-2 -10 -12 -12z" fill="#ff8a2a"/>
+          </g>
+          <g fill="#fff" opacity=".9" id="flakes"></g>
+        </svg>
+        <span class="badge"><i></i>Live · play in your browser</span>
+      </div>
+      <div class="body">
+        <h3>Santa Rally 3D</h3>
+        <p>Drive Rudolph's wooden rally car through 24 snowy December stages and keep the Santa Index rising. Markets meet Christmas: AI Bubbles, Tariff Wars, a very rare Golden Bull.</p>
+        <ul class="feats">
+          <li>Real-time 3D stage with six camera angles</li>
+          <li>Index baseline follows the latest S&amp;P 500 close</li>
+          <li>Synth soundtrack, boost streaks and market power-ups</li>
+          <li>Keyboard on desktop, touch pads on phones</li>
+        </ul>
+        <ul class="tags"><li>Three.js</li><li>Web Audio</li><li>Game</li></ul>
+        <div class="cta"><a class="btn" href="santa-rally/index.html">Play Santa Rally 3D ▸</a><span class="note">Free · no install</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="pic">
+        <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="LED dot-matrix board showing a bell and the US market opening time">
+          <defs>
+            <pattern id="dim" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.6" fill="#1b2438"/></pattern>
+            <pattern id="litG" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.4" fill="#3ee08f"/></pattern>
+            <pattern id="litY" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.4" fill="#ffd54a"/></pattern>
+            <pattern id="litR" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.4" fill="#ff4d5e"/></pattern>
+            <filter id="bloom" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+          </defs>
+          <rect width="640" height="400" fill="#070b14"/>
+          <rect x="24" y="24" width="592" height="352" rx="18" fill="#0b111d" stroke="#1f2a40" stroke-width="2"/>
+          <rect x="40" y="40" width="560" height="320" fill="url(#dim)"/>
+          <g filter="url(#bloom)" opacity=".55">
+            <path d="M110 250 q0 -90 60 -100 q60 10 60 100 l16 18 h-152z M154 282 a16 16 0 0 0 32 0z" fill="#ffd54a"/>
+          </g>
+          <path d="M110 250 q0 -90 60 -100 q60 10 60 100 l16 18 h-152z M154 282 a16 16 0 0 0 32 0z M164 138 h12 v14 h-12z" fill="url(#litY)"/>
+          <text x="282" y="196" font-family="Outfit,sans-serif" font-weight="900" font-size="96" fill="url(#litG)">09:30</text>
+          <text x="284" y="268" font-family="Outfit,sans-serif" font-weight="900" font-size="54" fill="url(#litG)">OPEN</text>
+          <text x="284" y="326" font-family="Outfit,sans-serif" font-weight="900" font-size="36" fill="url(#litR)">16:00 CLOSE</text>
+        </svg>
+        <span class="badge build"><i></i>In development</span>
+      </div>
+      <div class="body">
+        <h3>US Market Bell</h3>
+        <p>An LED-style board that rings the US stock market open and close, wherever you are. It started as a web page and is now becoming an iPhone and Apple Watch app.</p>
+        <ul class="feats">
+          <li>Open and close bells on New York time</li>
+          <li>Dot-matrix LED look, built for a glance</li>
+          <li>iPhone and Apple Watch versions in progress</li>
+        </ul>
+        <ul class="tags"><li>iOS</li><li>watchOS</li><li>Markets</li></ul>
+        <div class="cta"><span class="note">Coming to the App Store</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<style>
+.about{background:var(--ink);color:var(--bg);padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(36px,5vw,72px)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);align-items:start}
+.about h2{font-size:clamp(32px,4vw,48px)}
+.about p{margin:0 0 14px;max-width:36em;opacity:.86}
+.about dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:18px 0 0;font-size:15px}
+.about dt{opacity:.6}
+.about dd{margin:0;font-weight:500}
+@media(max-width:700px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="about" id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <div>
+      <p>Trading Joes builds playful things for the web, usually where everyday life runs into the stock market: a Christmas rally game whose score is an index, a bell that tells you Wall Street just opened.</p>
+      <p>Everything here runs in a normal browser, with no install and no sign-up.</p>
+      <dl>
+        <dt>Now building</dt><dd>US Market Bell for iPhone and Apple Watch</dd>
+        <dt>Latest release</dt><dd>Santa Rally 3D, December 2026</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:26px;padding-bottom:30px;color:var(--mut);font-size:14px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--ink)}
+</style>
+<footer class="wrap foot">
+  <span>© 2026 Trading Joes</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<script>
+{
+  const tick=[['SANTA','▲ LIVE','up'],['MKTBELL','● BUILDING','dot'],['SANTA INDEX','▲ S&P 500 BASELINE','up'],['GOLDEN BULL','▲ VERY RARE','up'],['TARIFF WAR','▼ AVOID','dot'],['NEXT','● SOON','dot']];
+  const one=tick.map(([a,b,c])=>`<span><b>${a}</b><em class="${c}" style="font-style:normal">${b}</em></span>`).join('');
+  document.getElementById('run').innerHTML=one+one;
+
+  let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;
+  const NS='http://www.w3.org/2000/svg';
+  const stars=document.getElementById('stars');
+  for(let i=0;i<70;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',(r()*640).toFixed(1));c.setAttribute('cy',(r()*190).toFixed(1));c.setAttribute('r',(.6+r()*1.3).toFixed(2));c.setAttribute('opacity',(.4+r()*.6).toFixed(2));stars.appendChild(c);}
+  const trees=document.getElementById('trees');
+  const spots=[[30,250,1.1],[85,240,.8],[140,232,.6],[200,228,.45],[250,226,.35],[395,226,.35],[440,228,.45],[495,233,.6],[555,242,.85],[612,252,1.15],[18,300,1.6],[624,310,1.7]];
+  spots.forEach(([x,y,k])=>{const u=document.createElementNS(NS,'use');u.setAttribute('href','#pine');u.setAttribute('transform',`translate(${x} ${y}) scale(${k})`);trees.appendChild(u);});
+  const fl=document.getElementById('flakes');
+  for(let i=0;i<60;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',(r()*640).toFixed(1));c.setAttribute('cy',(r()*400).toFixed(1));c.setAttribute('r',(.8+r()*1.8).toFixed(2));fl.appendChild(c);}
+}
+</script>
+</body>
+</html>
