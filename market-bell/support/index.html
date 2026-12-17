@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>US Market Bell · 지원 · Support</title>
+<meta name="description" content="US Market Bell 앱 도움말과 문의. Help and contact for the US Market Bell app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Noto+Sans:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: plain and short, the same warm desk-object tone as the US Market Bell page
+LAYOUT: back link, pixel title, language switch, then the Korean text and the English text in one column
+COLOUR and TYPE: warm grey ground, brass accent, Silkscreen pixel title + Noto Sans / Noto Sans KR
+*/
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ec,#151513);--card:light-dark(#ffffff,#1d1d1b);--ink:light-dark(#1d1c1a,#efede6);--sub:light-dark(#5f5e5a,#b4b2a9);--mute:light-dark(#6f6e69,#8f8e87);--line:light-dark(rgba(0,0,0,.14),rgba(255,255,255,.16));--sel:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.12));--brass:#BA7517;--brass-ink:light-dark(#854F0B,#EF9F27)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.back{margin:0 0 18px;font-size:14px}.back a{color:var(--sub);text-decoration:none}.back a:hover{color:var(--ink)}
+h1{font-family:Silkscreen,monospace;font-weight:400;font-size:clamp(26px,5vw,40px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+h2{font-size:19px;font-weight:700;margin:32px 0 8px}
+h3{font-size:16px;font-weight:700;margin:22px 0 4px}
+p,li{max-width:68ch}
+ul{padding-left:1.2em}
+a{color:var(--brass-ink)}
+a:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:4px}
+.meta{color:var(--mute);font-size:14px;margin:0 0 18px}
+.lang{display:flex;gap:8px;margin:0 0 8px}
+.lang a{font-size:14px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.lang a:hover{background:var(--sel)}
+.box{background:var(--card);border-radius:12px;padding:16px 18px;margin:18px 0;border-left:4px solid var(--brass)}
+.box p{margin:0}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:8px}
+.foot{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute);font-size:14px;margin-top:48px;padding-top:18px;border-top:1px solid var(--line)}
+.foot a{color:var(--sub);text-decoration:none}.foot a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="back"><a href="../../index.html">← Trading Joes</a> · <a href="../index.html">US Market Bell</a></p>
+<h1>Support</h1>
+<p class="meta">US Market Bell · iPhone · iPad · Apple Watch · Mac</p>
+<nav class="lang" aria-label="Language"><a href="#ko" lang="ko">한국어</a><a href="#en" lang="en">English</a></nav>
+
+<section id="ko" lang="ko">
+<h2>지원</h2>
+<p>US Market Bell은 뉴욕 시간에 맞춰 미국 증시 거래일마다 오프닝 벨(오전 9:30 ET)과 클로징 벨(오후 4:00 ET, 조기 폐장일은 오후 1:00)을 울려 주는 앱입니다. 주말과 휴장일에는 울리지 않습니다.</p>
+
+<div class="box"><p>문의는 <a href="https://github.com/tradingjoes626/ideaz/issues">문의 페이지(GitHub)</a>에 남겨 주세요. 기기 종류, iOS·watchOS·macOS 버전, 어떤 상황이었는지 적어 주시면 빨리 확인할 수 있어요.</p></div>
+
+<h3>벨이 울리지 않아요</h3>
+<ul>
+<li>설정 앱 › 알림 › US Market Bell에서 알림이 켜져 있는지 확인해 주세요.</li>
+<li>방해금지·집중 모드나 무음 모드에서는 알림 소리가 나지 않을 수 있어요.</li>
+<li>앱은 다가오는 벨을 미리 예약해 둡니다. 오래 열지 않으면 예약이 끝날 수 있으니 가끔 앱을 열어 주세요. 끝나기 전에 앱을 열라는 안내 알림도 보내 드려요.</li>
+</ul>
+
+<h3>해외에 가면 시간이 맞나요?</h3>
+<p>벨은 뉴욕 시간을 기준으로 계산하므로 어느 나라에 있든 같은 순간에 울립니다.</p>
+
+<h3>잠금화면 카운트다운이 사라져요</h3>
+<p>iOS는 잠금화면 카운트다운(라이브 액티비티)을 최대 8시간까지만 보여 줍니다. 그래서 다음 벨까지 8시간 이내일 때 켤 수 있어요.</p>
+
+<h3>갑작스러운 휴장일</h3>
+<p>정규 휴장일은 앱이 자동으로 계산합니다. 미리 알려지지 않은 임시 휴장은 앱 업데이트로 반영됩니다.</p>
+
+<h3>개인정보</h3>
+<p>앱은 개인정보를 수집하지 않습니다. 자세한 내용은 <a href="../privacy/">개인정보 처리방침</a>을 봐 주세요.</p>
+
+<p class="meta">US Market Bell은 뉴욕증권거래소(NYSE)와 관련 없는 비공식 앱이며, 투자 조언을 제공하지 않습니다.</p>
+</section>
+
+<section id="en" lang="en">
+<h2>Support</h2>
+<p>US Market Bell rings the opening bell (9:30 AM ET) and the closing bell (4:00 PM ET, or 1:00 PM on early-close days) on every US market trading day, synced to New York time. It stays silent on weekends and market holidays.</p>
+
+<div class="box"><p>Get in touch on our <a href="https://github.com/tradingjoes626/ideaz/issues">contact page (GitHub)</a>. Telling us your device, its iOS, watchOS or macOS version and what happened helps us look into it quickly.</p></div>
+
+<h3>The bell didn't ring</h3>
+<ul>
+<li>Check that notifications are on in Settings › Notifications › US Market Bell.</li>
+<li>Do Not Disturb, a Focus or silent mode can mute alerts.</li>
+<li>The app schedules upcoming bells ahead of time. If you don't open it for a long while, the schedule can run out, so open it now and then. It also reminds you to open it before that happens.</li>
+</ul>
+
+<h3>Does it work when I travel?</h3>
+<p>Bells are based on New York time, so they ring at the same moment wherever you are.</p>
+
+<h3>The Lock Screen countdown disappears</h3>
+<p>iOS shows a Lock Screen countdown (Live Activity) for at most 8 hours, so you can start it once the next bell is less than 8 hours away.</p>
+
+<h3>Unexpected market closures</h3>
+<p>Regular holidays are worked out automatically. A closure announced at short notice is added in an app update.</p>
+
+<h3>Privacy</h3>
+<p>The app collects no personal data. See the <a href="../privacy/">privacy policy</a> for details.</p>
+
+<p class="meta">US Market Bell is an unofficial app, not affiliated with the New York Stock Exchange (NYSE), and does not give investment advice.</p>
+</section>
+
+<footer class="foot"><span>© 2026 Trading Joes</span><a href="../">US Market Bell</a><a href="../privacy/">Privacy · 개인정보 처리방침</a></footer>
+</div>
+</body>
+</html>
